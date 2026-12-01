@@ -1,0 +1,20 @@
+{
+  "name": "zero-money",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/engine/tsconfig.json && tsc -p packages/client/tsconfig.json",
+    "build": "tsc -p packages/engine/tsconfig.build.json && npm --workspace @ftm/client run build",
+    "dev": "npm --workspace @ftm/client run dev",
+    "preview": "npm --workspace @ftm/client run preview",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
